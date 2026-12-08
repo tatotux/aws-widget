@@ -1,0 +1,29 @@
+{
+  "name": "nimbus-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An independent macOS EC2 companion for Übersicht, powered exclusively by AWS CLI.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "profiles": "node scripts/profiles.js",
+    "widget:install": "node scripts/install.js widget",
+    "menubar:build": "node scripts/install.js build",
+    "menubar:open": "open build/Nimbus.app",
+    "service:install": "node scripts/install.js service",
+    "service:uninstall": "node scripts/install.js uninstall"
+  },
+  "license": "MIT",
+  "author": "Eduardo Uribe (https://github.com/tatotux)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tatotux/aws-widget.git"
+  },
+  "homepage": "https://github.com/tatotux/aws-widget"
+}

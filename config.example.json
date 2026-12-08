@@ -1,0 +1,20 @@
+{
+  "mode": "demo",
+  "port": 3847,
+  "pollSeconds": 30,
+  "readOnly": true,
+  "awsBinary": "aws",
+  "demoCount": 7,
+  "scopes": [
+    {
+      "id": "personal-east",
+      "label": "Personal · Virginia",
+      "profile": "personal",
+      "region": "us-east-1",
+      "expectedAccountId": "123456789012",
+      "owner": { "key": "Owner", "value": "your-username" },
+      "allowAllVisible": false,
+      "protectedTags": { "Environment": ["production", "prod"] }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadEC2InventoryAndHealth",
+      "Effect": "Allow",
+      "Action": ["ec2:DescribeInstances", "ec2:DescribeInstanceStatus"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ControlOwnedDevelopmentInstances",
+      "Effect": "Allow",
+      "Action": ["ec2:StartInstances", "ec2:StopInstances"],
+      "Resource": "arn:aws:ec2:us-east-1:123456789012:instance/*",
+      "Condition": { "StringEquals": { "ec2:ResourceTag/Owner": "your-username" } }
+    },
+    {
+      "Sid": "DenyProtectedProductionWrites",
+      "Effect": "Deny",
+      "Action": ["ec2:StartInstances", "ec2:StopInstances"],
+      "Resource": "*",
+      "Condition": { "StringEquals": { "ec2:ResourceTag/Environment": ["production", "prod"] } }
+    },
+    {
+      "Sid": "DenyAutoScalingInstanceWrites",
+      "Effect": "Deny",
+      "Action": ["ec2:StartInstances", "ec2:StopInstances"],
+      "Resource": "*",
+      "Condition": { "Null": { "ec2:ResourceTag/aws:autoscaling:groupName": "false" } }
+    }
+  ]
+}
